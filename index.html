@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>K!MSSi DESIGN — Drop by drop.</title>
+<style>
+/* ============================================
+   K!MSSi PORTFOLIO v3 (EN / Australian market)
+   - Static gallery, original image ratios
+   - Arrow opens categorised portfolio index
+   - Projects grouped as series
+   ============================================ */
+:root{
+  --paper:#ffffff;
+  --ink:#111111;
+  --muted:rgba(17,17,17,.55);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;
+  background:var(--paper);
+  color:var(--ink);
+  -webkit-tap-highlight-color:transparent;
+}
+
+/* ---------- Header ---------- */
+.top{
+  position:fixed;
+  top:0;left:0;right:0;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 24px;
+  z-index:30;
+  pointer-events:none;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  pointer-events:auto;
+  cursor:pointer;
+  background:none;
+  border:none;
+  font-family:inherit;
+  color:var(--ink);
+}
+.brand img{
+  width:44px;height:44px;
+  border-radius:50%;
+  display:block;
+}
+.brand span{
+  font-weight:700;
+  font-size:15px;
+  letter-spacing:.06em;
+  white-space:nowrap;
+}
+.contact{
+  pointer-events:auto;
+  width:44px;height:44px;
+  border:1.5px solid var(--ink);
+  border-radius:50%;
+  background:var(--paper);
+  color:var(--ink);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-decoration:none;
+}
+.contact svg{display:block;}
+
+/* ---------- Static gallery (original ratios) ---------- */
+.gallery{
+  columns:3;
+  column-gap:16px;
+  padding:90px 16px 60px;
+  max-width:1400px;
+  margin:0 auto;
+}
+.tile{
+  break-inside:avoid;
+  margin-bottom:16px;
+  border:1px solid var(--ink);
+  cursor:pointer;
+  overflow:hidden;
+}
+.tile img{
+  display:block;
+  width:100%;
+  height:auto;   /* keep original aspect ratio */
+}
+
+/* ---------- Soft white halo behind the bar ---------- */
+.halo{
+  position:fixed;
+  top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  width:min(1000px,120vw);
+  height:min(560px,80vh);
+  background:radial-gradient(closest-side, rgba(255,255,255,.95) 0%, rgba(255,255,255,.75) 45%, rgba(255,255,255,0) 100%);
+  z-index:15;
+  pointer-events:none;
+}
+
+/* ---------- Centre typing bar ---------- */
+.searchbar{
+  position:fixed;
+  top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  width:min(600px,86vw);
+  display:flex;
+  align-items:center;
+  gap:14px;
+  background:var(--paper);
+  border:1.5px solid var(--ink);
+  border-radius:999px;
+  padding:18px 24px;
+  z-index:20;
+  box-shadow:0 6px 30px rgba(0,0,0,.12);
+}
+.searchbar .type{
+  flex:1;
+  font-size:clamp(16px,2.3vw,21px);
+  font-weight:500;
+  white-space:nowrap;
+  overflow:hidden;
+}
+.searchbar .caret{
+  display:inline-block;
+  width:2px;height:1.15em;
+  background:var(--ink);
+  vertical-align:text-bottom;
+  margin-left:2px;
+}
+.searchbar .arrow{
+  flex:none;
+  width:42px;height:42px;
+  border:none;
+  border-radius:50%;
+  background:var(--ink);
+  color:var(--paper);
+  cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+}
+.searchbar .arrow:focus-visible{outline:2px solid var(--ink);outline-offset:3px;}
+.searchbar .arrow svg{display:block;}
+
+/* ---------- Portfolio index ---------- */
+.index{
+  position:fixed;
+  inset:0;
+  z-index:40;
+  background:var(--paper);
+  overflow-y:auto;
+  display:none;
+}
+.index.on{display:block;}
+.index-head{
+  position:sticky;
+  top:0;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:14px 24px;
+  background:var(--paper);
+  border-bottom:1.5px solid var(--ink);
+  z-index:2;
+}
+.index-close{
+  font-family:inherit;
+  font-size:12.5px;
+  letter-spacing:.12em;
+  border:1.5px solid var(--ink);
+  background:var(--paper);
+  color:var(--ink);
+  border-radius:999px;
+  padding:8px 18px;
+  cursor:pointer;
+}
+.index-body{
+  max-width:1100px;
+  margin:0 auto;
+  padding:30px 24px 80px;
+}
+.cat{margin-bottom:54px;}
+.cat-title{
+  display:flex;
+  align-items:baseline;
+  gap:12px;
+  margin-bottom:18px;
+  padding-bottom:10px;
+  border-bottom:1px solid var(--ink);
+}
+.cat-title h3{
+  font-size:clamp(16px,2.2vw,20px);
+  font-weight:700;
+  letter-spacing:.08em;
+}
+.cat-title small{
+  font-size:12.5px;
+  color:var(--muted);
+  letter-spacing:.06em;
+}
+.cat-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(180px,1fr));
+  gap:16px;
+}
+.card{
+  cursor:pointer;
+  border:1px solid var(--ink);
+  background:var(--paper);
+}
+.card .thumb{
+  position:relative;
+  width:100%;
+  aspect-ratio:1/1;
+  overflow:hidden;
+  border-bottom:1px solid var(--ink);
+  background:#f2f2f2;
+}
+.card .thumb img{
+  width:100%;height:100%;
+  object-fit:cover;
+  display:block;
+}
+.card .count{
+  position:absolute;
+  right:8px;bottom:8px;
+  background:var(--ink);
+  color:var(--paper);
+  font-size:11px;
+  letter-spacing:.06em;
+  border-radius:999px;
+  padding:3px 9px;
+}
+.card p{
+  font-size:12.5px;
+  font-weight:500;
+  padding:10px 12px;
+  line-height:1.45;
+}
+.cat-empty{
+  border:1px dashed rgba(17,17,17,.4);
+  padding:34px 20px;
+  text-align:center;
+  font-size:13px;
+  color:var(--muted);
+  letter-spacing:.1em;
+}
+
+/* ---------- Lightbox ---------- */
+.lightbox{
+  position:fixed;
+  inset:0;
+  z-index:50;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+  background:rgba(17,17,17,.8);
+  backdrop-filter:blur(6px);
+}
+.lightbox.on{display:flex;}
+.lb-card{
+  background:var(--paper);
+  border:1.5px solid var(--ink);
+  max-width:min(860px,94vw);
+  max-height:88svh;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+}
+.lb-media{overflow:auto;background:#eee;min-height:180px;}
+.lb-media img{display:block;width:100%;height:auto;margin-bottom:2px;}
+.lb-info{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:16px;
+  padding:16px 20px;
+  border-top:1.5px solid var(--ink);
+}
+.lb-info h3{font-size:16px;font-weight:700;}
+.lb-info p{font-size:13px;line-height:1.6;color:var(--muted);margin-top:5px;}
+.lb-close{
+  flex:none;
+  font-family:inherit;
+  font-size:12.5px;
+  letter-spacing:.1em;
+  border:1.5px solid var(--ink);
+  background:var(--paper);
+  color:var(--ink);
+  border-radius:999px;
+  padding:8px 16px;
+  cursor:pointer;
+}
+
+@media (prefers-reduced-motion: no-preference){
+  @keyframes blink{0%,55%{opacity:1;}56%,100%{opacity:0;}}
+  .searchbar .caret{animation:blink 1s step-end infinite;}
+}
+@media (max-width:760px){
+  .gallery{columns:2;column-gap:12px;padding:84px 12px 50px;}
+  .tile{margin-bottom:12px;}
+  .brand span{display:none;}
+  .index-head .brand span{display:inline;}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <button class="brand" onclick="location.reload()" aria-label="K!MSSi DESIGN — back to home">
+    <img src="images/logo.png" alt="">
+    <span>K!MSSi DESIGN</span>
+  </button>
+  <a class="contact" href="mailto:hello@example.com" aria-label="Contact by email">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/>
+      <path d="M3 6.5 L12 13 L21 6.5"/>
+    </svg>
+  </a>
+</header>
+
+<main class="gallery" id="gallery" aria-label="Selected works"></main>
+
+<div class="halo" aria-hidden="true"></div>
+
+<div class="searchbar">
+  <div class="type" aria-hidden="true"><span id="typeText"></span><span class="caret"></span></div>
+  <button class="arrow" id="openIndex" aria-label="Open portfolio index">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="3.5" y1="12" x2="20" y2="12"/>
+      <polyline points="13.5 5 20.5 12 13.5 19"/>
+    </svg>
+  </button>
+</div>
+
+<!-- Portfolio index -->
+<section class="index" id="indexPanel" role="dialog" aria-modal="true" aria-label="Portfolio index">
+  <div class="index-head">
+    <button class="brand" onclick="location.reload()" aria-label="K!MSSi DESIGN — back to home">
+      <img src="images/logo.png" alt="">
+      <span>K!MSSi DESIGN</span>
+    </button>
+    <button class="index-close" id="closeIndex">CLOSE</button>
+  </div>
+  <div class="index-body" id="indexBody"></div>
+</section>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Project detail">
+  <div class="lb-card">
+    <div class="lb-media" id="lbMedia"></div>
+    <div class="lb-info">
+      <div>
+        <h3 id="lbTitle"></h3>
+        <p id="lbDesc"></p>
+      </div>
+      <button class="lb-close" id="lbClose">CLOSE</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ============================================
+     PROJECTS — images in the same project stay
+     together in the gallery and open as one set.
+     cat: hermes | hyundai | innocean | personal
+     ============================================ */
+  var PROJECTS = [
+    {
+      title:'H1OK — Hermès One of a Kind',
+      desc:'Key visual and poster for an internal service award campaign.',
+      cat:'hermes',
+      images:['images/work-01-h1ok.jpg']
+    },
+    {
+      title:'Weekly Bites — Editorial Covers',
+      desc:'Cover series for the weekly internal sales report. Art direction and editorial design.',
+      cat:'hermes',
+      images:['images/work-12-wb-stone.jpg','images/work-10-wb-boxes.jpg','images/work-13-wb-silk.jpg','images/work-11-wb-room.jpg','images/work-14-wb-balloons.jpg']
+    },
+    {
+      title:'2026 SD Ambassadors',
+      desc:'Tree illustration introducing the Sustainable Development ambassadors.',
+      cat:'hermes',
+      images:['images/work-03-sd-ambassadors.jpg']
+    },
+    {
+      title:'4 Weeks of Wellness',
+      desc:'Company-wide wellness campaign — main poster and four weekly content pieces.',
+      cat:'hermes',
+      images:['images/work-04-wellness-main.jpg','images/work-05-wellness-w1.jpg','images/work-06-wellness-w2.jpg','images/work-07-wellness-w3.jpg','images/work-08-wellness-w4.jpg']
+    },
+    {
+      title:'Accessible Care Signage',
+      desc:'In-store signage for a nail care space staffed with hearing-impaired care assistants, with a sign language greeting guide.',
+      cat:'hermes',
+      images:['images/work-16-nailcare.jpg','images/work-17-signlanguage.jpg']
+    },
+    {
+      title:'Long-Service Interview Cover',
+      desc:'Interview cover concept using Jeju dialect.',
+      cat:'hermes',
+      images:['images/work-09-jeju-interview.jpg']
+    },
+    {
+      title:'29th Anniversary Card',
+      desc:'Anniversary message card for Hermès Korea.',
+      cat:'hermes',
+      images:['images/work-02-29th-card.jpg']
+    },
+    {
+      title:'Forum H — Welcome to Seoul',
+      desc:'Welcome card for global forum guests.',
+      cat:'hermes',
+      images:['images/work-15-forumh.jpg']
+    },
+    {
+      title:'TWiST 2025!',
+      desc:'Year of the Snake poster. Personal work.',
+      cat:'personal',
+      images:['images/work-19-mint.jpg']
+    },
+    {
+      title:'ROOM900',
+      desc:'Fashion brand identity — logo, pattern and applications.',
+      cat:'personal',
+      images:['images/work-18-room900.jpg']
+    }
+  ];
+
+  var CATEGORIES = [
+    { id:'hermes',   label:'HERMÈS KOREA' },
+    { id:'hyundai',  label:'HYUNDAI ENGINEERING' },
+    { id:'innocean', label:'INNOCEAN WORLDWIDE' },
+    { id:'personal', label:'PERSONAL WORK' }
+  ];
+
+  var PHRASES = ['K!MSSi DESIGN', 'DROP BY DROP.', 'Brand Communication Designer', 'From Korea to Australia.'];
+
+  var motionOK = matchMedia('(prefers-reduced-motion: no-preference)').matches;
+
+  /* ---------- Static gallery: project images stay together ---------- */
+  var gallery = document.getElementById('gallery');
+  PROJECTS.forEach(function(project){
+    project.images.forEach(function(src){
+      var tile = document.createElement('div');
+      tile.className = 'tile';
+      tile.setAttribute('role','button');
+      tile.setAttribute('aria-label', project.title);
+      var img = document.createElement('img');
+      img.src = src;
+      img.alt = project.title;
+      img.loading = 'lazy';
+      tile.appendChild(img);
+      tile.addEventListener('click', function(){ openLightbox(project); });
+      gallery.appendChild(tile);
+    });
+  });
+
+  /* ---------- Typing loop ---------- */
+  var typeEl = document.getElementById('typeText');
+  if (motionOK){
+    var pi = 0, ci = 0, deleting = false;
+    (function typeLoop(){
+      var word = PHRASES[pi % PHRASES.length];
+      if (!deleting){
+        ci++;
+        typeEl.textContent = word.slice(0, ci);
+        if (ci === word.length){ deleting = true; setTimeout(typeLoop, 1700); return; }
+        setTimeout(typeLoop, 75 + Math.random() * 80);
+      } else {
+        ci--;
+        typeEl.textContent = word.slice(0, ci);
+        if (ci === 0){ deleting = false; pi++; setTimeout(typeLoop, 450); return; }
+        setTimeout(typeLoop, 38);
+      }
+    })();
+  } else {
+    typeEl.textContent = PHRASES[0];
+  }
+
+  /* ---------- Portfolio index (one card per project) ---------- */
+  var indexPanel = document.getElementById('indexPanel');
+  var indexBody = document.getElementById('indexBody');
+
+  function buildIndex(){
+    indexBody.innerHTML = '';
+    CATEGORIES.forEach(function(cat){
+      var items = PROJECTS.filter(function(p){ return p.cat === cat.id; });
+      var section = document.createElement('section');
+      section.className = 'cat';
+
+      var head = document.createElement('div');
+      head.className = 'cat-title';
+      head.innerHTML = '<h3>' + cat.label + '</h3><small>' + items.length + (items.length === 1 ? ' project' : ' projects') + '</small>';
+      section.appendChild(head);
+
+      if (items.length === 0){
+        var empty = document.createElement('div');
+        empty.className = 'cat-empty';
+        empty.textContent = 'COMING SOON';
+        section.appendChild(empty);
+      } else {
+        var grid = document.createElement('div');
+        grid.className = 'cat-grid';
+        items.forEach(function(project){
+          var card = document.createElement('div');
+          card.className = 'card';
+          card.setAttribute('role','button');
+          card.setAttribute('aria-label', project.title);
+          var badge = project.images.length > 1
+            ? '<span class="count">' + project.images.length + '</span>'
+            : '';
+          card.innerHTML = '<div class="thumb"><img src="' + project.images[0] + '" alt="' + project.title + '" loading="lazy">' + badge + '</div><p>' + project.title + '</p>';
+          card.addEventListener('click', function(){ openLightbox(project); });
+          grid.appendChild(card);
+        });
+        section.appendChild(grid);
+      }
+      indexBody.appendChild(section);
+    });
+  }
+  buildIndex();
+
+  document.getElementById('openIndex').addEventListener('click', function(){
+    indexPanel.classList.add('on');
+    document.getElementById('closeIndex').focus();
+  });
+  document.getElementById('closeIndex').addEventListener('click', function(){
+    indexPanel.classList.remove('on');
+  });
+
+  /* ---------- Lightbox: shows every image in the project ---------- */
+  var lightbox = document.getElementById('lightbox');
+  var lbMedia = document.getElementById('lbMedia');
+  var lbTitle = document.getElementById('lbTitle');
+  var lbDesc = document.getElementById('lbDesc');
+  var lbClose = document.getElementById('lbClose');
+
+  function openLightbox(project){
+    lbMedia.innerHTML = '';
+    project.images.forEach(function(src){
+      var img = document.createElement('img');
+      img.src = src;
+      img.alt = project.title;
+      lbMedia.appendChild(img);
+    });
+    lbTitle.textContent = project.title;
+    lbDesc.textContent = project.desc || '';
+    lightbox.classList.add('on');
+    lbMedia.scrollTop = 0;
+    lbClose.focus();
+  }
+  function closeLightbox(){ lightbox.classList.remove('on'); }
+
+  lbClose.addEventListener('click', closeLightbox);
+  lightbox.addEventListener('click', function(e){ if (e.target === lightbox) closeLightbox(); });
+  window.addEventListener('keydown', function(e){
+    if (e.key === 'Escape'){
+      if (lightbox.classList.contains('on')) closeLightbox();
+      else indexPanel.classList.remove('on');
+    }
+  });
+})();
+</script>
+
+</body>
+</html>
